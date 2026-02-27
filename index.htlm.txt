@@ -1,0 +1,114 @@
+index.htlm
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JACH - Dashboard Estratégico</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Top Bar -->
+    <header class="bg-gray-800 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">SOB-JACH v2.0</h1>
+        <nav>
+            <button class="px-3 py-1 bg-gray-700 rounded mr-2">Projetos</button>
+            <button class="px-3 py-1 bg-gray-700 rounded mr-2">Métricas</button>
+            <button class="px-3 py-1 bg-gray-700 rounded">Configuração</button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="p-6 grid grid-cols-4 gap-6">
+
+        <!-- Left Column: Projetos -->
+        <section class="col-span-3 bg-white p-4 rounded shadow">
+            <h2 class="text-lg font-semibold mb-4">Projetos Ativos</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-2 border">Projeto</th>
+                        <th class="p-2 border">Fase Atual</th>
+                        <th class="p-2 border">Score</th>
+                        <th class="p-2 border">Alertas</th>
+                        <th class="p-2 border">Próxima Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="project-list">
+                    <!-- Projetos dinámicos aquí -->
+                    <tr class="hover:bg-gray-100">
+                        <td class="p-2 border">Produto Digital 1</td>
+                        <td class="p-2 border">Posicionamento</td>
+                        <td class="p-2 border text-center text-green-600 font-bold">85</td>
+                        <td class="p-2 border text-center">⚠</td>
+                        <td class="p-2 border"><button class="bg-blue-500 text-white px-2 py-1 rounded">Ver</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Global Score -->
+            <div class="mt-6 flex items-center justify-between">
+                <div class="text-center">
+                    <h3 class="font-semibold">Score Global</h3>
+                    <div class="text-3xl font-bold text-green-600">85</div>
+                </div>
+                <div class="text-center">
+                    <h3 class="font-semibold">Ações Rápidas</h3>
+                    <div class="flex gap-2 mt-2">
+                        <button class="px-3 py-1 bg-blue-500 text-white rounded">Reexecutar Agente</button>
+                        <button class="px-3 py-1 bg-green-500 text-white rounded">Validar Projeto</button>
+                        <button class="px-3 py-1 bg-gray-500 text-white rounded">Exportar PDF</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Alertas + Scores -->
+        <aside class="bg-white p-4 rounded shadow col-span-1">
+            <h2 class="text-lg font-semibold mb-4">Alertas</h2>
+            <ul class="list-disc list-inside text-red-600 mb-6">
+                <li>Nome do projeto precisa refinamento</li>
+                <li>Identidade visual desalinhada</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mb-4">Scores por Agente</h2>
+            <canvas id="scoresRadar"></canvas>
+        </aside>
+
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Radar chart para Confidence Scores
+        const ctx = document.getElementById('scoresRadar').getContext('2d');
+        const scoresRadar = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Mercado', 'Perfil', 'Posicionamento', 'Naming', 'Identidade', 'Ativação'],
+                datasets: [{
+                    label: 'Confidence Score',
+                    data: [92, 88, 85, 78, 90, 80],
+                    backgroundColor: 'rgba(34,197,94,0.2)',
+                    borderColor: 'rgba(34,197,94,1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(34,197,94,1)'
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
